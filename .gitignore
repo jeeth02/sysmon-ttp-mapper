@@ -1,0 +1,16 @@
+# Raw and processed datasets (never commit telemetry archives or Parquet files)
+data/
+*.zip
+*.parquet
+
+# Models and serialized artifacts
+*.pkl
+*.joblib
+
+# Python & IDE environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.ipynb_checkpoints/

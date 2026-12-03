@@ -1,0 +1,53 @@
+raw_csv_file,capture_name,family_name,raw_schema_cols,raw_rows,dropped_blank_event_id,dropped_intra_file_dups,dropped_cross_file_dups,kept_unique_rows
+test/formbook_norm.csv,formbook,formbook,77,18,18,0,0,0
+test/notpetya87_norm.csv,notpetya87,notpetya,77,24,0,0,0,24
+test/PikaBot_norm (1).csv,pikabot,pikabot,77,28,0,0,0,28
+test/TrickBot (1)_norm.csv,trickbot,trickbot,77,24,0,0,0,24
+test/potprtya87c_norm.csv,potprtya87c,potprtya,77,31,0,0,0,31
+test/heodo_norm.csv,heodo,heodo,77,176,176,0,0,0
+test/LummaStealer_norm.csv,lummastealer,lummastealer,77,68,3,3,0,62
+test/sidewinder_norm.csv,sidewinder,sidewinder,77,54,0,25,0,29
+test/KonniRat1_norm.csv,konnirat1,konnirat,77,61,0,23,0,38
+test/ValleyRat1_norm.csv,valleyrat1,valleyrat,77,61,0,25,0,36
+test/CrimsonRat1_norm.csv,crimsonrat1,crimsonrat,77,71,0,34,0,37
+test/nw2_norm.csv,nw2,nw2,77,103,0,0,0,103
+test/QakBot_norm.csv,qakbot,qakbot,77,114,0,0,0,114
+test/WmRat_norm.csv,wmrat,wmrat,77,101,0,47,0,54
+test/hw871_norm.csv,hw871,hw871,77,168,1,0,0,167
+test/gm2_norm.csv,gm2,gm2,77,138,0,0,0,138
+test/gstealer3_norm.csv,gstealer3,gstealer,77,157,0,0,0,157
+test/DCRat_norm.csv,dcrat,dcrat,77,150,0,0,0,150
+test/sliver8_norm.csv,sliver8,sliver,77,161,0,0,0,161
+test/pterodo5_norm.csv,pterodo5,pterodo,77,167,0,0,0,167
+test/badrabbit_2f_norm.csv,badrabbit_2f,badrabbit,77,193,1,0,0,192
+test/horus2_norm.csv,horus2,horus,77,189,0,1,0,188
+test/muddy3_norm.csv,muddy3,muddy,77,251,0,0,0,251
+test/grunt8_norm.csv,grunt8,grunt,77,290,0,0,0,290
+test/badrabbit_1f_norm.csv,badrabbit_1f,badrabbit,77,311,1,0,0,310
+test/XWorm_norm.csv,xworm,xworm,77,443,0,0,0,443
+test/AsyncRat_norm.csv,asyncrat,asyncrat,77,452,0,0,0,452
+test/RemcosRat_norm.csv,remcosrat,remcosrat,77,401,0,0,0,401
+test/PhantomStealer_norm.csv,phantomstealer,phantomstealer,77,460,0,0,0,460
+test/njrat8_norm.csv,njrat8,njrat,77,427,0,0,0,427
+test/badnews8 (1)_norm.csv,badnews8,badnews,77,501,0,0,0,501
+test/Lazarus_norm.csv,lazarus,lazarus,77,1098,398,194,0,506
+test/Adaptix_norm.csv,adaptix,adaptix,77,556,0,275,0,281
+test/rustywater_norm.csv,rustywater,rustywater,77,564,0,282,0,282
+test/chinotto_norm.csv,chinotto,chinotto,77,555,0,203,0,352
+test/ear2_norm.csv,ear2,ear,77,695,0,0,0,695
+test/MagicRatLogs_norm.csv,magicrat,magicrat,77,1522,398,147,0,977
+test/brambul_norm.csv,brambul,brambul,77,1316,0,0,114,1202
+test/systembc_norm.csv,systembc,systembc,77,2520,0,7,1316,1197
+test/kalambur_norm.csv,kalambur,kalambur,77,87124,0,43562,0,43562
+test/plugx_norm (1).csv,shared_apt_goad_12,shared_apt_goad_12,89,234955,3,75715,0,159237
+test/rokrat_norm.csv,rokrat,rokrat,89,234955,3,75715,159237,0
+test/flagpro_norm.csv,flagpro,flagpro,89,234955,3,75715,159237,0
+test/zebroxy_norm.csv,zebroxy,zebroxy,89,234955,3,75715,159237,0
+test/stonefly_norm.csv,stonefly,stonefly,89,234955,3,75715,159237,0
+test/wellmess_norm.csv,wellmess,wellmess,89,234955,3,75715,159237,0
+test/darktrack_norm.csv,darktrack,darktrack,89,234955,3,75715,159237,0
+test/blindeagle_norm.csv,blindeagle,blindeagle,89,234955,3,75715,159237,0
+test/gamaraedon_norm.csv,gamaraedon,gamaraedon,89,234955,3,75715,159237,0
+test/phantomnet_norm (1).csv,phantomnet,phantomnet,89,234955,3,75715,159237,0
+test/agent_tesla_norm.csv,agent_tesla,agent_tesla,89,234955,3,75715,159237,0
+test/qusarrat_norm.csv,qusarrat,qusarrat,77,234955,3,75715,159237,0
