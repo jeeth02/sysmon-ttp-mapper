@@ -1,0 +1,1181 @@
+{
+  "input_parquet": "C:\\Users\\Abijeeth Ganesh\\Desktop\\RC\\data\\processed\\stage1_sysmon_clean.parquet",
+  "output_parquet": "C:\\Users\\Abijeeth Ganesh\\Desktop\\RC\\data\\processed\\stage2_lineage.parquet",
+  "total_rows": 213726,
+  "output_columns": 100,
+  "total_root_seeds": 134,
+  "overall_counts": {
+    "malware_lineage": 46739,
+    "injected_target": 0,
+    "benign_background": 165308,
+    "unresolved": 1679
+  },
+  "overall_percentages": {
+    "malware_lineage": 21.8687,
+    "injected_target": 0.0,
+    "benign_background": 77.3458,
+    "unresolved": 0.7856
+  },
+  "zero_malware_lineage_families": [
+    "brambul"
+  ],
+  "per_family": {
+    "adaptix": {
+      "total_rows": 281,
+      "counts": {
+        "malware_lineage": 237,
+        "injected_target": 0,
+        "benign_background": 44,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 84.34,
+        "injected_target": 0.0,
+        "benign_background": 15.66,
+        "unresolved": 0.0
+      }
+    },
+    "asyncrat": {
+      "total_rows": 452,
+      "counts": {
+        "malware_lineage": 1,
+        "injected_target": 0,
+        "benign_background": 437,
+        "unresolved": 14
+      },
+      "percentages": {
+        "malware_lineage": 0.22,
+        "injected_target": 0.0,
+        "benign_background": 96.68,
+        "unresolved": 3.1
+      }
+    },
+    "badnews": {
+      "total_rows": 501,
+      "counts": {
+        "malware_lineage": 365,
+        "injected_target": 0,
+        "benign_background": 113,
+        "unresolved": 23
+      },
+      "percentages": {
+        "malware_lineage": 72.85,
+        "injected_target": 0.0,
+        "benign_background": 22.55,
+        "unresolved": 4.59
+      }
+    },
+    "badrabbit": {
+      "total_rows": 502,
+      "counts": {
+        "malware_lineage": 180,
+        "injected_target": 0,
+        "benign_background": 320,
+        "unresolved": 2
+      },
+      "percentages": {
+        "malware_lineage": 35.86,
+        "injected_target": 0.0,
+        "benign_background": 63.75,
+        "unresolved": 0.4
+      }
+    },
+    "brambul": {
+      "total_rows": 1202,
+      "counts": {
+        "malware_lineage": 0,
+        "injected_target": 0,
+        "benign_background": 1190,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 0.0,
+        "injected_target": 0.0,
+        "benign_background": 99.0,
+        "unresolved": 1.0
+      }
+    },
+    "chinotto": {
+      "total_rows": 352,
+      "counts": {
+        "malware_lineage": 121,
+        "injected_target": 0,
+        "benign_background": 193,
+        "unresolved": 38
+      },
+      "percentages": {
+        "malware_lineage": 34.38,
+        "injected_target": 0.0,
+        "benign_background": 54.83,
+        "unresolved": 10.8
+      }
+    },
+    "crimsonrat": {
+      "total_rows": 37,
+      "counts": {
+        "malware_lineage": 15,
+        "injected_target": 0,
+        "benign_background": 20,
+        "unresolved": 2
+      },
+      "percentages": {
+        "malware_lineage": 40.54,
+        "injected_target": 0.0,
+        "benign_background": 54.05,
+        "unresolved": 5.41
+      }
+    },
+    "dcrat": {
+      "total_rows": 150,
+      "counts": {
+        "malware_lineage": 66,
+        "injected_target": 0,
+        "benign_background": 72,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 44.0,
+        "injected_target": 0.0,
+        "benign_background": 48.0,
+        "unresolved": 8.0
+      }
+    },
+    "ear": {
+      "total_rows": 695,
+      "counts": {
+        "malware_lineage": 593,
+        "injected_target": 0,
+        "benign_background": 91,
+        "unresolved": 11
+      },
+      "percentages": {
+        "malware_lineage": 85.32,
+        "injected_target": 0.0,
+        "benign_background": 13.09,
+        "unresolved": 1.58
+      }
+    },
+    "gm2": {
+      "total_rows": 138,
+      "counts": {
+        "malware_lineage": 56,
+        "injected_target": 0,
+        "benign_background": 79,
+        "unresolved": 3
+      },
+      "percentages": {
+        "malware_lineage": 40.58,
+        "injected_target": 0.0,
+        "benign_background": 57.25,
+        "unresolved": 2.17
+      }
+    },
+    "grunt": {
+      "total_rows": 290,
+      "counts": {
+        "malware_lineage": 142,
+        "injected_target": 0,
+        "benign_background": 121,
+        "unresolved": 27
+      },
+      "percentages": {
+        "malware_lineage": 48.97,
+        "injected_target": 0.0,
+        "benign_background": 41.72,
+        "unresolved": 9.31
+      }
+    },
+    "gstealer": {
+      "total_rows": 157,
+      "counts": {
+        "malware_lineage": 26,
+        "injected_target": 0,
+        "benign_background": 107,
+        "unresolved": 24
+      },
+      "percentages": {
+        "malware_lineage": 16.56,
+        "injected_target": 0.0,
+        "benign_background": 68.15,
+        "unresolved": 15.29
+      }
+    },
+    "horus": {
+      "total_rows": 188,
+      "counts": {
+        "malware_lineage": 20,
+        "injected_target": 0,
+        "benign_background": 133,
+        "unresolved": 35
+      },
+      "percentages": {
+        "malware_lineage": 10.64,
+        "injected_target": 0.0,
+        "benign_background": 70.74,
+        "unresolved": 18.62
+      }
+    },
+    "hw871": {
+      "total_rows": 167,
+      "counts": {
+        "malware_lineage": 56,
+        "injected_target": 0,
+        "benign_background": 109,
+        "unresolved": 2
+      },
+      "percentages": {
+        "malware_lineage": 33.53,
+        "injected_target": 0.0,
+        "benign_background": 65.27,
+        "unresolved": 1.2
+      }
+    },
+    "kalambur": {
+      "total_rows": 43562,
+      "counts": {
+        "malware_lineage": 43470,
+        "injected_target": 0,
+        "benign_background": 63,
+        "unresolved": 29
+      },
+      "percentages": {
+        "malware_lineage": 99.79,
+        "injected_target": 0.0,
+        "benign_background": 0.14,
+        "unresolved": 0.07
+      }
+    },
+    "konnirat": {
+      "total_rows": 38,
+      "counts": {
+        "malware_lineage": 3,
+        "injected_target": 0,
+        "benign_background": 35,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 7.89,
+        "injected_target": 0.0,
+        "benign_background": 92.11,
+        "unresolved": 0.0
+      }
+    },
+    "lazarus": {
+      "total_rows": 506,
+      "counts": {
+        "malware_lineage": 13,
+        "injected_target": 0,
+        "benign_background": 458,
+        "unresolved": 35
+      },
+      "percentages": {
+        "malware_lineage": 2.57,
+        "injected_target": 0.0,
+        "benign_background": 90.51,
+        "unresolved": 6.92
+      }
+    },
+    "lummastealer": {
+      "total_rows": 62,
+      "counts": {
+        "malware_lineage": 4,
+        "injected_target": 0,
+        "benign_background": 25,
+        "unresolved": 33
+      },
+      "percentages": {
+        "malware_lineage": 6.45,
+        "injected_target": 0.0,
+        "benign_background": 40.32,
+        "unresolved": 53.23
+      }
+    },
+    "magicrat": {
+      "total_rows": 977,
+      "counts": {
+        "malware_lineage": 68,
+        "injected_target": 0,
+        "benign_background": 894,
+        "unresolved": 15
+      },
+      "percentages": {
+        "malware_lineage": 6.96,
+        "injected_target": 0.0,
+        "benign_background": 91.5,
+        "unresolved": 1.54
+      }
+    },
+    "muddy": {
+      "total_rows": 251,
+      "counts": {
+        "malware_lineage": 96,
+        "injected_target": 0,
+        "benign_background": 123,
+        "unresolved": 32
+      },
+      "percentages": {
+        "malware_lineage": 38.25,
+        "injected_target": 0.0,
+        "benign_background": 49.0,
+        "unresolved": 12.75
+      }
+    },
+    "njrat": {
+      "total_rows": 427,
+      "counts": {
+        "malware_lineage": 324,
+        "injected_target": 0,
+        "benign_background": 81,
+        "unresolved": 22
+      },
+      "percentages": {
+        "malware_lineage": 75.88,
+        "injected_target": 0.0,
+        "benign_background": 18.97,
+        "unresolved": 5.15
+      }
+    },
+    "notpetya": {
+      "total_rows": 24,
+      "counts": {
+        "malware_lineage": 10,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 41.67,
+        "injected_target": 0.0,
+        "benign_background": 58.33,
+        "unresolved": 0.0
+      }
+    },
+    "nw2": {
+      "total_rows": 103,
+      "counts": {
+        "malware_lineage": 39,
+        "injected_target": 0,
+        "benign_background": 60,
+        "unresolved": 4
+      },
+      "percentages": {
+        "malware_lineage": 37.86,
+        "injected_target": 0.0,
+        "benign_background": 58.25,
+        "unresolved": 3.88
+      }
+    },
+    "phantomstealer": {
+      "total_rows": 460,
+      "counts": {
+        "malware_lineage": 23,
+        "injected_target": 0,
+        "benign_background": 419,
+        "unresolved": 18
+      },
+      "percentages": {
+        "malware_lineage": 5.0,
+        "injected_target": 0.0,
+        "benign_background": 91.09,
+        "unresolved": 3.91
+      }
+    },
+    "pikabot": {
+      "total_rows": 28,
+      "counts": {
+        "malware_lineage": 8,
+        "injected_target": 0,
+        "benign_background": 20,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 28.57,
+        "injected_target": 0.0,
+        "benign_background": 71.43,
+        "unresolved": 0.0
+      }
+    },
+    "potprtya": {
+      "total_rows": 31,
+      "counts": {
+        "malware_lineage": 14,
+        "injected_target": 0,
+        "benign_background": 16,
+        "unresolved": 1
+      },
+      "percentages": {
+        "malware_lineage": 45.16,
+        "injected_target": 0.0,
+        "benign_background": 51.61,
+        "unresolved": 3.23
+      }
+    },
+    "pterodo": {
+      "total_rows": 167,
+      "counts": {
+        "malware_lineage": 3,
+        "injected_target": 0,
+        "benign_background": 128,
+        "unresolved": 36
+      },
+      "percentages": {
+        "malware_lineage": 1.8,
+        "injected_target": 0.0,
+        "benign_background": 76.65,
+        "unresolved": 21.56
+      }
+    },
+    "qakbot": {
+      "total_rows": 114,
+      "counts": {
+        "malware_lineage": 22,
+        "injected_target": 0,
+        "benign_background": 71,
+        "unresolved": 21
+      },
+      "percentages": {
+        "malware_lineage": 19.3,
+        "injected_target": 0.0,
+        "benign_background": 62.28,
+        "unresolved": 18.42
+      }
+    },
+    "remcosrat": {
+      "total_rows": 401,
+      "counts": {
+        "malware_lineage": 375,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 93.52,
+        "injected_target": 0.0,
+        "benign_background": 3.49,
+        "unresolved": 2.99
+      }
+    },
+    "rustywater": {
+      "total_rows": 282,
+      "counts": {
+        "malware_lineage": 44,
+        "injected_target": 0,
+        "benign_background": 212,
+        "unresolved": 26
+      },
+      "percentages": {
+        "malware_lineage": 15.6,
+        "injected_target": 0.0,
+        "benign_background": 75.18,
+        "unresolved": 9.22
+      }
+    },
+    "shared_apt_goad_12": {
+      "total_rows": 159237,
+      "counts": {
+        "malware_lineage": 179,
+        "injected_target": 0,
+        "benign_background": 157985,
+        "unresolved": 1073
+      },
+      "percentages": {
+        "malware_lineage": 0.11,
+        "injected_target": 0.0,
+        "benign_background": 99.21,
+        "unresolved": 0.67
+      }
+    },
+    "sidewinder": {
+      "total_rows": 29,
+      "counts": {
+        "malware_lineage": 5,
+        "injected_target": 0,
+        "benign_background": 24,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 17.24,
+        "injected_target": 0.0,
+        "benign_background": 82.76,
+        "unresolved": 0.0
+      }
+    },
+    "sliver": {
+      "total_rows": 161,
+      "counts": {
+        "malware_lineage": 32,
+        "injected_target": 0,
+        "benign_background": 104,
+        "unresolved": 25
+      },
+      "percentages": {
+        "malware_lineage": 19.88,
+        "injected_target": 0.0,
+        "benign_background": 64.6,
+        "unresolved": 15.53
+      }
+    },
+    "systembc": {
+      "total_rows": 1197,
+      "counts": {
+        "malware_lineage": 55,
+        "injected_target": 0,
+        "benign_background": 1064,
+        "unresolved": 78
+      },
+      "percentages": {
+        "malware_lineage": 4.59,
+        "injected_target": 0.0,
+        "benign_background": 88.89,
+        "unresolved": 6.52
+      }
+    },
+    "trickbot": {
+      "total_rows": 24,
+      "counts": {
+        "malware_lineage": 15,
+        "injected_target": 0,
+        "benign_background": 9,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 62.5,
+        "injected_target": 0.0,
+        "benign_background": 37.5,
+        "unresolved": 0.0
+      }
+    },
+    "valleyrat": {
+      "total_rows": 36,
+      "counts": {
+        "malware_lineage": 5,
+        "injected_target": 0,
+        "benign_background": 31,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 13.89,
+        "injected_target": 0.0,
+        "benign_background": 86.11,
+        "unresolved": 0.0
+      }
+    },
+    "wmrat": {
+      "total_rows": 54,
+      "counts": {
+        "malware_lineage": 40,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 74.07,
+        "injected_target": 0.0,
+        "benign_background": 25.93,
+        "unresolved": 0.0
+      }
+    },
+    "xworm": {
+      "total_rows": 443,
+      "counts": {
+        "malware_lineage": 14,
+        "injected_target": 0,
+        "benign_background": 415,
+        "unresolved": 14
+      },
+      "percentages": {
+        "malware_lineage": 3.16,
+        "injected_target": 0.0,
+        "benign_background": 93.68,
+        "unresolved": 3.16
+      }
+    }
+  },
+  "per_capture": {
+    "adaptix": {
+      "total_rows": 281,
+      "counts": {
+        "malware_lineage": 237,
+        "injected_target": 0,
+        "benign_background": 44,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 84.34,
+        "injected_target": 0.0,
+        "benign_background": 15.66,
+        "unresolved": 0.0
+      }
+    },
+    "asyncrat": {
+      "total_rows": 452,
+      "counts": {
+        "malware_lineage": 1,
+        "injected_target": 0,
+        "benign_background": 437,
+        "unresolved": 14
+      },
+      "percentages": {
+        "malware_lineage": 0.22,
+        "injected_target": 0.0,
+        "benign_background": 96.68,
+        "unresolved": 3.1
+      }
+    },
+    "badnews8": {
+      "total_rows": 501,
+      "counts": {
+        "malware_lineage": 365,
+        "injected_target": 0,
+        "benign_background": 113,
+        "unresolved": 23
+      },
+      "percentages": {
+        "malware_lineage": 72.85,
+        "injected_target": 0.0,
+        "benign_background": 22.55,
+        "unresolved": 4.59
+      }
+    },
+    "badrabbit_1f": {
+      "total_rows": 310,
+      "counts": {
+        "malware_lineage": 123,
+        "injected_target": 0,
+        "benign_background": 186,
+        "unresolved": 1
+      },
+      "percentages": {
+        "malware_lineage": 39.68,
+        "injected_target": 0.0,
+        "benign_background": 60.0,
+        "unresolved": 0.32
+      }
+    },
+    "badrabbit_2f": {
+      "total_rows": 192,
+      "counts": {
+        "malware_lineage": 57,
+        "injected_target": 0,
+        "benign_background": 134,
+        "unresolved": 1
+      },
+      "percentages": {
+        "malware_lineage": 29.69,
+        "injected_target": 0.0,
+        "benign_background": 69.79,
+        "unresolved": 0.52
+      }
+    },
+    "brambul": {
+      "total_rows": 1202,
+      "counts": {
+        "malware_lineage": 0,
+        "injected_target": 0,
+        "benign_background": 1190,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 0.0,
+        "injected_target": 0.0,
+        "benign_background": 99.0,
+        "unresolved": 1.0
+      }
+    },
+    "chinotto": {
+      "total_rows": 352,
+      "counts": {
+        "malware_lineage": 121,
+        "injected_target": 0,
+        "benign_background": 193,
+        "unresolved": 38
+      },
+      "percentages": {
+        "malware_lineage": 34.38,
+        "injected_target": 0.0,
+        "benign_background": 54.83,
+        "unresolved": 10.8
+      }
+    },
+    "crimsonrat1": {
+      "total_rows": 37,
+      "counts": {
+        "malware_lineage": 15,
+        "injected_target": 0,
+        "benign_background": 20,
+        "unresolved": 2
+      },
+      "percentages": {
+        "malware_lineage": 40.54,
+        "injected_target": 0.0,
+        "benign_background": 54.05,
+        "unresolved": 5.41
+      }
+    },
+    "dcrat": {
+      "total_rows": 150,
+      "counts": {
+        "malware_lineage": 66,
+        "injected_target": 0,
+        "benign_background": 72,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 44.0,
+        "injected_target": 0.0,
+        "benign_background": 48.0,
+        "unresolved": 8.0
+      }
+    },
+    "ear2": {
+      "total_rows": 695,
+      "counts": {
+        "malware_lineage": 593,
+        "injected_target": 0,
+        "benign_background": 91,
+        "unresolved": 11
+      },
+      "percentages": {
+        "malware_lineage": 85.32,
+        "injected_target": 0.0,
+        "benign_background": 13.09,
+        "unresolved": 1.58
+      }
+    },
+    "gm2": {
+      "total_rows": 138,
+      "counts": {
+        "malware_lineage": 56,
+        "injected_target": 0,
+        "benign_background": 79,
+        "unresolved": 3
+      },
+      "percentages": {
+        "malware_lineage": 40.58,
+        "injected_target": 0.0,
+        "benign_background": 57.25,
+        "unresolved": 2.17
+      }
+    },
+    "grunt8": {
+      "total_rows": 290,
+      "counts": {
+        "malware_lineage": 142,
+        "injected_target": 0,
+        "benign_background": 121,
+        "unresolved": 27
+      },
+      "percentages": {
+        "malware_lineage": 48.97,
+        "injected_target": 0.0,
+        "benign_background": 41.72,
+        "unresolved": 9.31
+      }
+    },
+    "gstealer3": {
+      "total_rows": 157,
+      "counts": {
+        "malware_lineage": 26,
+        "injected_target": 0,
+        "benign_background": 107,
+        "unresolved": 24
+      },
+      "percentages": {
+        "malware_lineage": 16.56,
+        "injected_target": 0.0,
+        "benign_background": 68.15,
+        "unresolved": 15.29
+      }
+    },
+    "horus2": {
+      "total_rows": 188,
+      "counts": {
+        "malware_lineage": 20,
+        "injected_target": 0,
+        "benign_background": 133,
+        "unresolved": 35
+      },
+      "percentages": {
+        "malware_lineage": 10.64,
+        "injected_target": 0.0,
+        "benign_background": 70.74,
+        "unresolved": 18.62
+      }
+    },
+    "hw871": {
+      "total_rows": 167,
+      "counts": {
+        "malware_lineage": 56,
+        "injected_target": 0,
+        "benign_background": 109,
+        "unresolved": 2
+      },
+      "percentages": {
+        "malware_lineage": 33.53,
+        "injected_target": 0.0,
+        "benign_background": 65.27,
+        "unresolved": 1.2
+      }
+    },
+    "kalambur": {
+      "total_rows": 43562,
+      "counts": {
+        "malware_lineage": 43470,
+        "injected_target": 0,
+        "benign_background": 63,
+        "unresolved": 29
+      },
+      "percentages": {
+        "malware_lineage": 99.79,
+        "injected_target": 0.0,
+        "benign_background": 0.14,
+        "unresolved": 0.07
+      }
+    },
+    "konnirat1": {
+      "total_rows": 38,
+      "counts": {
+        "malware_lineage": 3,
+        "injected_target": 0,
+        "benign_background": 35,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 7.89,
+        "injected_target": 0.0,
+        "benign_background": 92.11,
+        "unresolved": 0.0
+      }
+    },
+    "lazarus": {
+      "total_rows": 506,
+      "counts": {
+        "malware_lineage": 13,
+        "injected_target": 0,
+        "benign_background": 458,
+        "unresolved": 35
+      },
+      "percentages": {
+        "malware_lineage": 2.57,
+        "injected_target": 0.0,
+        "benign_background": 90.51,
+        "unresolved": 6.92
+      }
+    },
+    "lummastealer": {
+      "total_rows": 62,
+      "counts": {
+        "malware_lineage": 4,
+        "injected_target": 0,
+        "benign_background": 25,
+        "unresolved": 33
+      },
+      "percentages": {
+        "malware_lineage": 6.45,
+        "injected_target": 0.0,
+        "benign_background": 40.32,
+        "unresolved": 53.23
+      }
+    },
+    "magicrat": {
+      "total_rows": 977,
+      "counts": {
+        "malware_lineage": 68,
+        "injected_target": 0,
+        "benign_background": 894,
+        "unresolved": 15
+      },
+      "percentages": {
+        "malware_lineage": 6.96,
+        "injected_target": 0.0,
+        "benign_background": 91.5,
+        "unresolved": 1.54
+      }
+    },
+    "muddy3": {
+      "total_rows": 251,
+      "counts": {
+        "malware_lineage": 96,
+        "injected_target": 0,
+        "benign_background": 123,
+        "unresolved": 32
+      },
+      "percentages": {
+        "malware_lineage": 38.25,
+        "injected_target": 0.0,
+        "benign_background": 49.0,
+        "unresolved": 12.75
+      }
+    },
+    "njrat8": {
+      "total_rows": 427,
+      "counts": {
+        "malware_lineage": 324,
+        "injected_target": 0,
+        "benign_background": 81,
+        "unresolved": 22
+      },
+      "percentages": {
+        "malware_lineage": 75.88,
+        "injected_target": 0.0,
+        "benign_background": 18.97,
+        "unresolved": 5.15
+      }
+    },
+    "notpetya87": {
+      "total_rows": 24,
+      "counts": {
+        "malware_lineage": 10,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 41.67,
+        "injected_target": 0.0,
+        "benign_background": 58.33,
+        "unresolved": 0.0
+      }
+    },
+    "nw2": {
+      "total_rows": 103,
+      "counts": {
+        "malware_lineage": 39,
+        "injected_target": 0,
+        "benign_background": 60,
+        "unresolved": 4
+      },
+      "percentages": {
+        "malware_lineage": 37.86,
+        "injected_target": 0.0,
+        "benign_background": 58.25,
+        "unresolved": 3.88
+      }
+    },
+    "phantomstealer": {
+      "total_rows": 460,
+      "counts": {
+        "malware_lineage": 23,
+        "injected_target": 0,
+        "benign_background": 419,
+        "unresolved": 18
+      },
+      "percentages": {
+        "malware_lineage": 5.0,
+        "injected_target": 0.0,
+        "benign_background": 91.09,
+        "unresolved": 3.91
+      }
+    },
+    "pikabot": {
+      "total_rows": 28,
+      "counts": {
+        "malware_lineage": 8,
+        "injected_target": 0,
+        "benign_background": 20,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 28.57,
+        "injected_target": 0.0,
+        "benign_background": 71.43,
+        "unresolved": 0.0
+      }
+    },
+    "potprtya87c": {
+      "total_rows": 31,
+      "counts": {
+        "malware_lineage": 14,
+        "injected_target": 0,
+        "benign_background": 16,
+        "unresolved": 1
+      },
+      "percentages": {
+        "malware_lineage": 45.16,
+        "injected_target": 0.0,
+        "benign_background": 51.61,
+        "unresolved": 3.23
+      }
+    },
+    "pterodo5": {
+      "total_rows": 167,
+      "counts": {
+        "malware_lineage": 3,
+        "injected_target": 0,
+        "benign_background": 128,
+        "unresolved": 36
+      },
+      "percentages": {
+        "malware_lineage": 1.8,
+        "injected_target": 0.0,
+        "benign_background": 76.65,
+        "unresolved": 21.56
+      }
+    },
+    "qakbot": {
+      "total_rows": 114,
+      "counts": {
+        "malware_lineage": 22,
+        "injected_target": 0,
+        "benign_background": 71,
+        "unresolved": 21
+      },
+      "percentages": {
+        "malware_lineage": 19.3,
+        "injected_target": 0.0,
+        "benign_background": 62.28,
+        "unresolved": 18.42
+      }
+    },
+    "remcosrat": {
+      "total_rows": 401,
+      "counts": {
+        "malware_lineage": 375,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 12
+      },
+      "percentages": {
+        "malware_lineage": 93.52,
+        "injected_target": 0.0,
+        "benign_background": 3.49,
+        "unresolved": 2.99
+      }
+    },
+    "rustywater": {
+      "total_rows": 282,
+      "counts": {
+        "malware_lineage": 44,
+        "injected_target": 0,
+        "benign_background": 212,
+        "unresolved": 26
+      },
+      "percentages": {
+        "malware_lineage": 15.6,
+        "injected_target": 0.0,
+        "benign_background": 75.18,
+        "unresolved": 9.22
+      }
+    },
+    "shared_apt_goad_12": {
+      "total_rows": 159237,
+      "counts": {
+        "malware_lineage": 179,
+        "injected_target": 0,
+        "benign_background": 157985,
+        "unresolved": 1073
+      },
+      "percentages": {
+        "malware_lineage": 0.11,
+        "injected_target": 0.0,
+        "benign_background": 99.21,
+        "unresolved": 0.67
+      }
+    },
+    "sidewinder": {
+      "total_rows": 29,
+      "counts": {
+        "malware_lineage": 5,
+        "injected_target": 0,
+        "benign_background": 24,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 17.24,
+        "injected_target": 0.0,
+        "benign_background": 82.76,
+        "unresolved": 0.0
+      }
+    },
+    "sliver8": {
+      "total_rows": 161,
+      "counts": {
+        "malware_lineage": 32,
+        "injected_target": 0,
+        "benign_background": 104,
+        "unresolved": 25
+      },
+      "percentages": {
+        "malware_lineage": 19.88,
+        "injected_target": 0.0,
+        "benign_background": 64.6,
+        "unresolved": 15.53
+      }
+    },
+    "systembc": {
+      "total_rows": 1197,
+      "counts": {
+        "malware_lineage": 55,
+        "injected_target": 0,
+        "benign_background": 1064,
+        "unresolved": 78
+      },
+      "percentages": {
+        "malware_lineage": 4.59,
+        "injected_target": 0.0,
+        "benign_background": 88.89,
+        "unresolved": 6.52
+      }
+    },
+    "trickbot": {
+      "total_rows": 24,
+      "counts": {
+        "malware_lineage": 15,
+        "injected_target": 0,
+        "benign_background": 9,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 62.5,
+        "injected_target": 0.0,
+        "benign_background": 37.5,
+        "unresolved": 0.0
+      }
+    },
+    "valleyrat1": {
+      "total_rows": 36,
+      "counts": {
+        "malware_lineage": 5,
+        "injected_target": 0,
+        "benign_background": 31,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 13.89,
+        "injected_target": 0.0,
+        "benign_background": 86.11,
+        "unresolved": 0.0
+      }
+    },
+    "wmrat": {
+      "total_rows": 54,
+      "counts": {
+        "malware_lineage": 40,
+        "injected_target": 0,
+        "benign_background": 14,
+        "unresolved": 0
+      },
+      "percentages": {
+        "malware_lineage": 74.07,
+        "injected_target": 0.0,
+        "benign_background": 25.93,
+        "unresolved": 0.0
+      }
+    },
+    "xworm": {
+      "total_rows": 443,
+      "counts": {
+        "malware_lineage": 14,
+        "injected_target": 0,
+        "benign_background": 415,
+        "unresolved": 14
+      },
+      "percentages": {
+        "malware_lineage": 3.16,
+        "injected_target": 0.0,
+        "benign_background": 93.68,
+        "unresolved": 3.16
+      }
+    }
+  }
+}
