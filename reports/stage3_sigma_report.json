@@ -1,0 +1,536 @@
+{
+  "input_parquet": "C:\\Users\\Abijeeth Ganesh\\Desktop\\RC\\data\\processed\\stage2_lineage.parquet",
+  "output_parquet": "C:\\Users\\Abijeeth Ganesh\\Desktop\\RC\\data\\processed\\stage3_sigma_labeled.parquet",
+  "sigma_rules_meta": {
+    "total_yaml_files_scanned": 1885,
+    "parse_errors": 0,
+    "skipped_unmapped_category": 9,
+    "compiled_rules_evaluated": 1876,
+    "rules_with_mitre_ttp_tags": 1685,
+    "rules_by_category": {
+      "process_creation": 1193,
+      "registry_set": 207,
+      "file_event": 167,
+      "image_load": 101,
+      "network_connection": 51,
+      "registry_event": 32,
+      "dns_query": 23,
+      "process_access": 23,
+      "pipe_created": 17,
+      "file_delete": 12,
+      "create_remote_thread": 11,
+      "registry_delete": 10,
+      "driver_load": 10,
+      "create_stream_hash": 9,
+      "sysmon_service": 4,
+      "file_change": 1,
+      "file_executable_detected": 1,
+      "registry_add": 1,
+      "raw_access_thread": 1,
+      "process_tampering": 1,
+      "sysmon_status": 1
+    }
+  },
+  "total_rows": 213726,
+  "total_sigma_matched_rows": 807,
+  "overall_match_rate_pct": 0.38,
+  "distinct_ttps_detected": 55,
+  "by_lineage_label": {
+    "malware_lineage": {
+      "total_rows": 46739,
+      "sigma_matched_rows": 376,
+      "sigma_match_rate_pct": 0.8,
+      "ttp_tagged_rows": 372,
+      "ttp_tag_rate_pct": 0.8
+    },
+    "injected_target": {
+      "total_rows": 0,
+      "sigma_matched_rows": 0,
+      "sigma_match_rate_pct": 0.0,
+      "ttp_tagged_rows": 0,
+      "ttp_tag_rate_pct": 0.0
+    },
+    "benign_background": {
+      "total_rows": 165308,
+      "sigma_matched_rows": 348,
+      "sigma_match_rate_pct": 0.21,
+      "ttp_tagged_rows": 323,
+      "ttp_tag_rate_pct": 0.2
+    },
+    "unresolved": {
+      "total_rows": 1679,
+      "sigma_matched_rows": 83,
+      "sigma_match_rate_pct": 4.94,
+      "ttp_tagged_rows": 43,
+      "ttp_tag_rate_pct": 2.56
+    }
+  },
+  "families_total": 38,
+  "families_with_malware_ttp_match": 21,
+  "families_with_zero_malware_ttp_match": [
+    "adaptix",
+    "asyncrat",
+    "brambul",
+    "crimsonrat",
+    "ear",
+    "gm2",
+    "grunt",
+    "horus",
+    "lummastealer",
+    "muddy",
+    "nw2",
+    "pikabot",
+    "pterodo",
+    "qakbot",
+    "shared_apt_goad_12",
+    "sidewinder",
+    "wmrat"
+  ],
+  "per_family": {
+    "adaptix": {
+      "total_rows": 281,
+      "total_sigma_matched": 1,
+      "malware_lineage_rows": 237,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "asyncrat": {
+      "total_rows": 452,
+      "total_sigma_matched": 3,
+      "malware_lineage_rows": 1,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "badnews": {
+      "total_rows": 501,
+      "total_sigma_matched": 13,
+      "malware_lineage_rows": 365,
+      "malware_lineage_sigma_matched": 1,
+      "malware_lineage_match_rate_pct": 0.27,
+      "malware_lineage_ttp_rows": 1,
+      "distinct_malware_ttps": [
+        "T1590"
+      ]
+    },
+    "badrabbit": {
+      "total_rows": 502,
+      "total_sigma_matched": 123,
+      "malware_lineage_rows": 180,
+      "malware_lineage_sigma_matched": 104,
+      "malware_lineage_match_rate_pct": 57.78,
+      "malware_lineage_ttp_rows": 104,
+      "distinct_malware_ttps": [
+        "T1053.005",
+        "T1059",
+        "T1218.011"
+      ]
+    },
+    "brambul": {
+      "total_rows": 1202,
+      "total_sigma_matched": 15,
+      "malware_lineage_rows": 0,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "chinotto": {
+      "total_rows": 352,
+      "total_sigma_matched": 8,
+      "malware_lineage_rows": 121,
+      "malware_lineage_sigma_matched": 3,
+      "malware_lineage_match_rate_pct": 2.48,
+      "malware_lineage_ttp_rows": 3,
+      "distinct_malware_ttps": [
+        "T1059",
+        "T1204",
+        "T1547.001"
+      ]
+    },
+    "crimsonrat": {
+      "total_rows": 37,
+      "total_sigma_matched": 3,
+      "malware_lineage_rows": 15,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "dcrat": {
+      "total_rows": 150,
+      "total_sigma_matched": 71,
+      "malware_lineage_rows": 66,
+      "malware_lineage_sigma_matched": 39,
+      "malware_lineage_match_rate_pct": 59.09,
+      "malware_lineage_ttp_rows": 39,
+      "distinct_malware_ttps": [
+        "T1036.005",
+        "T1047",
+        "T1053.005",
+        "T1059.001",
+        "T1059.005",
+        "T1124",
+        "T1218"
+      ]
+    },
+    "ear": {
+      "total_rows": 695,
+      "total_sigma_matched": 8,
+      "malware_lineage_rows": 593,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "gm2": {
+      "total_rows": 138,
+      "total_sigma_matched": 5,
+      "malware_lineage_rows": 56,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "grunt": {
+      "total_rows": 290,
+      "total_sigma_matched": 4,
+      "malware_lineage_rows": 142,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "gstealer": {
+      "total_rows": 157,
+      "total_sigma_matched": 5,
+      "malware_lineage_rows": 26,
+      "malware_lineage_sigma_matched": 1,
+      "malware_lineage_match_rate_pct": 3.85,
+      "malware_lineage_ttp_rows": 1,
+      "distinct_malware_ttps": [
+        "T1590"
+      ]
+    },
+    "horus": {
+      "total_rows": 188,
+      "total_sigma_matched": 13,
+      "malware_lineage_rows": 20,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "hw871": {
+      "total_rows": 167,
+      "total_sigma_matched": 51,
+      "malware_lineage_rows": 56,
+      "malware_lineage_sigma_matched": 48,
+      "malware_lineage_match_rate_pct": 85.71,
+      "malware_lineage_ttp_rows": 47,
+      "distinct_malware_ttps": [
+        "T1047",
+        "T1204.002",
+        "T1218.010",
+        "T1559.001"
+      ]
+    },
+    "kalambur": {
+      "total_rows": 43562,
+      "total_sigma_matched": 34,
+      "malware_lineage_rows": 43470,
+      "malware_lineage_sigma_matched": 33,
+      "malware_lineage_match_rate_pct": 0.08,
+      "malware_lineage_ttp_rows": 32,
+      "distinct_malware_ttps": [
+        "T1021",
+        "T1021.001",
+        "T1033",
+        "T1036",
+        "T1036.003",
+        "T1053.005",
+        "T1059",
+        "T1059.001",
+        "T1059.005",
+        "T1059.007",
+        "T1087.001",
+        "T1112",
+        "T1204",
+        "T1218",
+        "T1218.007",
+        "T1560.001",
+        "T1564.002",
+        "T1685",
+        "T1686.003"
+      ]
+    },
+    "konnirat": {
+      "total_rows": 38,
+      "total_sigma_matched": 4,
+      "malware_lineage_rows": 3,
+      "malware_lineage_sigma_matched": 1,
+      "malware_lineage_match_rate_pct": 33.33,
+      "malware_lineage_ttp_rows": 1,
+      "distinct_malware_ttps": [
+        "T1218.003",
+        "T1548.002"
+      ]
+    },
+    "lazarus": {
+      "total_rows": 506,
+      "total_sigma_matched": 10,
+      "malware_lineage_rows": 13,
+      "malware_lineage_sigma_matched": 1,
+      "malware_lineage_match_rate_pct": 7.69,
+      "malware_lineage_ttp_rows": 1,
+      "distinct_malware_ttps": [
+        "T1547.001"
+      ]
+    },
+    "lummastealer": {
+      "total_rows": 62,
+      "total_sigma_matched": 9,
+      "malware_lineage_rows": 4,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "magicrat": {
+      "total_rows": 977,
+      "total_sigma_matched": 46,
+      "malware_lineage_rows": 68,
+      "malware_lineage_sigma_matched": 38,
+      "malware_lineage_match_rate_pct": 55.88,
+      "malware_lineage_ttp_rows": 38,
+      "distinct_malware_ttps": [
+        "T1003",
+        "T1016",
+        "T1027",
+        "T1033",
+        "T1053.005",
+        "T1059.001",
+        "T1059.005",
+        "T1082",
+        "T1087.001",
+        "T1134",
+        "T1217",
+        "T1218",
+        "T1218.011",
+        "T1548"
+      ]
+    },
+    "muddy": {
+      "total_rows": 251,
+      "total_sigma_matched": 5,
+      "malware_lineage_rows": 96,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "njrat": {
+      "total_rows": 427,
+      "total_sigma_matched": 47,
+      "malware_lineage_rows": 324,
+      "malware_lineage_sigma_matched": 43,
+      "malware_lineage_match_rate_pct": 13.27,
+      "malware_lineage_ttp_rows": 43,
+      "distinct_malware_ttps": [
+        "T1547.001",
+        "T1571"
+      ]
+    },
+    "notpetya": {
+      "total_rows": 24,
+      "total_sigma_matched": 6,
+      "malware_lineage_rows": 10,
+      "malware_lineage_sigma_matched": 5,
+      "malware_lineage_match_rate_pct": 50.0,
+      "malware_lineage_ttp_rows": 3,
+      "distinct_malware_ttps": [
+        "T1053.005",
+        "T1218.011"
+      ]
+    },
+    "nw2": {
+      "total_rows": 103,
+      "total_sigma_matched": 11,
+      "malware_lineage_rows": 39,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "phantomstealer": {
+      "total_rows": 460,
+      "total_sigma_matched": 11,
+      "malware_lineage_rows": 23,
+      "malware_lineage_sigma_matched": 3,
+      "malware_lineage_match_rate_pct": 13.04,
+      "malware_lineage_ttp_rows": 3,
+      "distinct_malware_ttps": [
+        "T1059.001",
+        "T1685"
+      ]
+    },
+    "pikabot": {
+      "total_rows": 28,
+      "total_sigma_matched": 4,
+      "malware_lineage_rows": 8,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "potprtya": {
+      "total_rows": 31,
+      "total_sigma_matched": 8,
+      "malware_lineage_rows": 14,
+      "malware_lineage_sigma_matched": 7,
+      "malware_lineage_match_rate_pct": 50.0,
+      "malware_lineage_ttp_rows": 7,
+      "distinct_malware_ttps": [
+        "T1021",
+        "T1036.003",
+        "T1053.005",
+        "T1218.011",
+        "T1569",
+        "T1588.002"
+      ]
+    },
+    "pterodo": {
+      "total_rows": 167,
+      "total_sigma_matched": 5,
+      "malware_lineage_rows": 3,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "qakbot": {
+      "total_rows": 114,
+      "total_sigma_matched": 9,
+      "malware_lineage_rows": 22,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "remcosrat": {
+      "total_rows": 401,
+      "total_sigma_matched": 8,
+      "malware_lineage_rows": 375,
+      "malware_lineage_sigma_matched": 4,
+      "malware_lineage_match_rate_pct": 1.07,
+      "malware_lineage_ttp_rows": 4,
+      "distinct_malware_ttps": [
+        "T1547.001"
+      ]
+    },
+    "rustywater": {
+      "total_rows": 282,
+      "total_sigma_matched": 5,
+      "malware_lineage_rows": 44,
+      "malware_lineage_sigma_matched": 2,
+      "malware_lineage_match_rate_pct": 4.55,
+      "malware_lineage_ttp_rows": 2,
+      "distinct_malware_ttps": [
+        "T1033",
+        "T1082",
+        "T1087.001"
+      ]
+    },
+    "shared_apt_goad_12": {
+      "total_rows": 159237,
+      "total_sigma_matched": 164,
+      "malware_lineage_rows": 179,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "sidewinder": {
+      "total_rows": 29,
+      "total_sigma_matched": 2,
+      "malware_lineage_rows": 5,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "sliver": {
+      "total_rows": 161,
+      "total_sigma_matched": 32,
+      "malware_lineage_rows": 32,
+      "malware_lineage_sigma_matched": 30,
+      "malware_lineage_match_rate_pct": 93.75,
+      "malware_lineage_ttp_rows": 30,
+      "distinct_malware_ttps": [
+        "T1571"
+      ]
+    },
+    "systembc": {
+      "total_rows": 1197,
+      "total_sigma_matched": 44,
+      "malware_lineage_rows": 55,
+      "malware_lineage_sigma_matched": 3,
+      "malware_lineage_match_rate_pct": 5.45,
+      "malware_lineage_ttp_rows": 3,
+      "distinct_malware_ttps": [
+        "T1059.001",
+        "T1590",
+        "T1685"
+      ]
+    },
+    "trickbot": {
+      "total_rows": 24,
+      "total_sigma_matched": 9,
+      "malware_lineage_rows": 15,
+      "malware_lineage_sigma_matched": 6,
+      "malware_lineage_match_rate_pct": 40.0,
+      "malware_lineage_ttp_rows": 6,
+      "distinct_malware_ttps": [
+        "T1036.003",
+        "T1036.005",
+        "T1590"
+      ]
+    },
+    "valleyrat": {
+      "total_rows": 36,
+      "total_sigma_matched": 3,
+      "malware_lineage_rows": 5,
+      "malware_lineage_sigma_matched": 1,
+      "malware_lineage_match_rate_pct": 20.0,
+      "malware_lineage_ttp_rows": 1,
+      "distinct_malware_ttps": [
+        "T1036"
+      ]
+    },
+    "wmrat": {
+      "total_rows": 54,
+      "total_sigma_matched": 1,
+      "malware_lineage_rows": 40,
+      "malware_lineage_sigma_matched": 0,
+      "malware_lineage_match_rate_pct": 0.0,
+      "malware_lineage_ttp_rows": 0,
+      "distinct_malware_ttps": []
+    },
+    "xworm": {
+      "total_rows": 443,
+      "total_sigma_matched": 7,
+      "malware_lineage_rows": 14,
+      "malware_lineage_sigma_matched": 3,
+      "malware_lineage_match_rate_pct": 21.43,
+      "malware_lineage_ttp_rows": 3,
+      "distinct_malware_ttps": [
+        "T1059.001",
+        "T1547.001",
+        "T1685"
+      ]
+    }
+  }
+}
