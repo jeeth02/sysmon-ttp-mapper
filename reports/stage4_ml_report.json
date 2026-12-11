@@ -1,0 +1,151 @@
+{
+  "input_parquet": "C:\\Users\\Abijeeth Ganesh\\Desktop\\RC\\data\\processed\\stage3_sigma_labeled.parquet",
+  "best_model": "RandomForest",
+  "feature_count": 2596,
+  "test_metrics": {
+    "Sigma Baseline": {
+      "precision": 0.396,
+      "recall": 0.1057,
+      "f1": 0.1669,
+      "roc_auc": 0.5523,
+      "pr_auc": 0.0632,
+      "benign_fpr": 0.001131,
+      "tp": 118,
+      "fp": 180,
+      "tn": 159019,
+      "fn": 998,
+      "test_families_detected": 7,
+      "test_families_with_malware": 12,
+      "sigma_missed_families_caught": 0,
+      "sigma_missed_families_caught_list": []
+    },
+    "LogisticRegression": {
+      "precision": 0.6964,
+      "recall": 0.9866,
+      "f1": 0.8165,
+      "roc_auc": 0.9972,
+      "pr_auc": 0.9792,
+      "benign_fpr": 0.003015,
+      "tp": 1101,
+      "fp": 480,
+      "tn": 158719,
+      "fn": 15,
+      "test_families_detected": 12,
+      "test_families_with_malware": 12,
+      "sigma_missed_families_caught": 5,
+      "sigma_missed_families_caught_list": [
+        "gm2",
+        "grunt",
+        "pterodo",
+        "qakbot",
+        "shared_apt_goad_12"
+      ]
+    },
+    "RandomForest": {
+      "precision": 0.7314,
+      "recall": 0.9857,
+      "f1": 0.8397,
+      "roc_auc": 0.9908,
+      "pr_auc": 0.986,
+      "benign_fpr": 0.002538,
+      "tp": 1100,
+      "fp": 404,
+      "tn": 158795,
+      "fn": 16,
+      "test_families_detected": 12,
+      "test_families_with_malware": 12,
+      "sigma_missed_families_caught": 5,
+      "sigma_missed_families_caught_list": [
+        "gm2",
+        "grunt",
+        "pterodo",
+        "qakbot",
+        "shared_apt_goad_12"
+      ]
+    },
+    "LightGBM": {
+      "precision": 0.3381,
+      "recall": 0.9875,
+      "f1": 0.5038,
+      "roc_auc": 0.9967,
+      "pr_auc": 0.9591,
+      "benign_fpr": 0.013549,
+      "tp": 1102,
+      "fp": 2157,
+      "tn": 157042,
+      "fn": 14,
+      "test_families_detected": 12,
+      "test_families_with_malware": 12,
+      "sigma_missed_families_caught": 5,
+      "sigma_missed_families_caught_list": [
+        "gm2",
+        "grunt",
+        "pterodo",
+        "qakbot",
+        "shared_apt_goad_12"
+      ]
+    }
+  },
+  "top_15_features": [
+    {
+      "feature": "num__destination_port",
+      "importance": 0.071393
+    },
+    {
+      "feature": "cat__event_id_cat_3",
+      "importance": 0.064914
+    },
+    {
+      "feature": "cat__protocol_tcp",
+      "importance": 0.064449
+    },
+    {
+      "feature": "num__has_network_dest",
+      "importance": 0.056192
+    },
+    {
+      "feature": "num__event_id",
+      "importance": 0.037991
+    },
+    {
+      "feature": "cat__protocol_missing",
+      "importance": 0.032081
+    },
+    {
+      "feature": "tfidf_image__windows",
+      "importance": 0.028377
+    },
+    {
+      "feature": "num__is_lolbin_image",
+      "importance": 0.025614
+    },
+    {
+      "feature": "tfidf_image__powershell.exe",
+      "importance": 0.022171
+    },
+    {
+      "feature": "tfidf_image__v1.0 powershell.exe",
+      "importance": 0.021489
+    },
+    {
+      "feature": "tfidf_image__users",
+      "importance": 0.021386
+    },
+    {
+      "feature": "num__is_non_system_path",
+      "importance": 0.020387
+    },
+    {
+      "feature": "tfidf_image__windowspowershell v1.0",
+      "importance": 0.017663
+    },
+    {
+      "feature": "tfidf_image__system32",
+      "importance": 0.017599
+    },
+    {
+      "feature": "tfidf_file__temp",
+      "importance": 0.017334
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "split_method": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) -> Fold 0",
+  "excluded_unresolved_rows": 1679,
+  "train_malware_cap_per_family": 2000,
+  "family_overlap_count": 0,
+  "train": {
+    "families_count": 26,
+    "families": [
+      "adaptix",
+      "asyncrat",
+      "brambul",
+      "crimsonrat",
+      "dcrat",
+      "ear",
+      "horus",
+      "hw871",
+      "kalambur",
+      "lazarus",
+      "lummastealer",
+      "magicrat",
+      "muddy",
+      "njrat",
+      "notpetya",
+      "nw2",
+      "phantomstealer",
+      "pikabot",
+      "remcosrat",
+      "rustywater",
+      "sidewinder",
+      "sliver",
+      "systembc",
+      "trickbot",
+      "wmrat",
+      "xworm"
+    ],
+    "raw_rows": 51732,
+    "capped_rows": 10262,
+    "capped_malware_lineage": 4153,
+    "benign_background": 6109,
+    "per_family_counts": {
+      "adaptix": {
+        "raw_malware": 237,
+        "kept_malware": 237,
+        "benign_background": 44
+      },
+      "asyncrat": {
+        "raw_malware": 1,
+        "kept_malware": 1,
+        "benign_background": 437
+      },
+      "brambul": {
+        "raw_malware": 0,
+        "kept_malware": 0,
+        "benign_background": 1190
+      },
+      "crimsonrat": {
+        "raw_malware": 15,
+        "kept_malware": 15,
+        "benign_background": 20
+      },
+      "dcrat": {
+        "raw_malware": 66,
+        "kept_malware": 66,
+        "benign_background": 72
+      },
+      "ear": {
+        "raw_malware": 593,
+        "kept_malware": 593,
+        "benign_background": 91
+      },
+      "horus": {
+        "raw_malware": 20,
+        "kept_malware": 20,
+        "benign_background": 133
+      },
+      "hw871": {
+        "raw_malware": 56,
+        "kept_malware": 56,
+        "benign_background": 109
+      },
+      "kalambur": {
+        "raw_malware": 43470,
+        "kept_malware": 2000,
+        "benign_background": 63
+      },
+      "lazarus": {
+        "raw_malware": 13,
+        "kept_malware": 13,
+        "benign_background": 458
+      },
+      "lummastealer": {
+        "raw_malware": 4,
+        "kept_malware": 4,
+        "benign_background": 25
+      },
+      "magicrat": {
+        "raw_malware": 68,
+        "kept_malware": 68,
+        "benign_background": 894
+      },
+      "muddy": {
+        "raw_malware": 96,
+        "kept_malware": 96,
+        "benign_background": 123
+      },
+      "njrat": {
+        "raw_malware": 324,
+        "kept_malware": 324,
+        "benign_background": 81
+      },
+      "notpetya": {
+        "raw_malware": 10,
+        "kept_malware": 10,
+        "benign_background": 14
+      },
+      "nw2": {
+        "raw_malware": 39,
+        "kept_malware": 39,
+        "benign_background": 60
+      },
+      "phantomstealer": {
+        "raw_malware": 23,
+        "kept_malware": 23,
+        "benign_background": 419
+      },
+      "pikabot": {
+        "raw_malware": 8,
+        "kept_malware": 8,
+        "benign_background": 20
+      },
+      "remcosrat": {
+        "raw_malware": 375,
+        "kept_malware": 375,
+        "benign_background": 14
+      },
+      "rustywater": {
+        "raw_malware": 44,
+        "kept_malware": 44,
+        "benign_background": 212
+      },
+      "sidewinder": {
+        "raw_malware": 5,
+        "kept_malware": 5,
+        "benign_background": 24
+      },
+      "sliver": {
+        "raw_malware": 32,
+        "kept_malware": 32,
+        "benign_background": 104
+      },
+      "systembc": {
+        "raw_malware": 55,
+        "kept_malware": 55,
+        "benign_background": 1064
+      },
+      "trickbot": {
+        "raw_malware": 15,
+        "kept_malware": 15,
+        "benign_background": 9
+      },
+      "wmrat": {
+        "raw_malware": 40,
+        "kept_malware": 40,
+        "benign_background": 14
+      },
+      "xworm": {
+        "raw_malware": 14,
+        "kept_malware": 14,
+        "benign_background": 415
+      }
+    }
+  },
+  "test": {
+    "families_count": 12,
+    "families": [
+      "badnews",
+      "badrabbit",
+      "chinotto",
+      "gm2",
+      "grunt",
+      "gstealer",
+      "konnirat",
+      "potprtya",
+      "pterodo",
+      "qakbot",
+      "shared_apt_goad_12",
+      "valleyrat"
+    ],
+    "total_rows": 160315,
+    "malware_lineage": 1116,
+    "benign_background": 159199,
+    "sigma_detected_families": [
+      "badnews",
+      "badrabbit",
+      "chinotto",
+      "gstealer",
+      "konnirat",
+      "potprtya",
+      "valleyrat"
+    ],
+    "sigma_missed_families": [
+      "gm2",
+      "grunt",
+      "pterodo",
+      "qakbot",
+      "shared_apt_goad_12"
+    ],
+    "per_family_counts": {
+      "badnews": {
+        "total_rows": 478,
+        "malware_lineage": 365,
+        "benign_background": 113,
+        "sigma_mal_hits": 1,
+        "sigma_benign_fp": 12
+      },
+      "badrabbit": {
+        "total_rows": 500,
+        "malware_lineage": 180,
+        "benign_background": 320,
+        "sigma_mal_hits": 104,
+        "sigma_benign_fp": 19
+      },
+      "chinotto": {
+        "total_rows": 314,
+        "malware_lineage": 121,
+        "benign_background": 193,
+        "sigma_mal_hits": 3,
+        "sigma_benign_fp": 5
+      },
+      "gm2": {
+        "total_rows": 135,
+        "malware_lineage": 56,
+        "benign_background": 79,
+        "sigma_mal_hits": 0,
+        "sigma_benign_fp": 5
+      },
+      "grunt": {
+        "total_rows": 263,
+        "malware_lineage": 142,
+        "benign_background": 121,
+        "sigma_mal_hits": 0,
+        "sigma_benign_fp": 4
+      },
+      "gstealer": {
+        "total_rows": 133,
+        "malware_lineage": 26,
+        "benign_background": 107,
+        "sigma_mal_hits": 1,
+        "sigma_benign_fp": 4
+      },
+      "konnirat": {
+        "total_rows": 38,
+        "malware_lineage": 3,
+        "benign_background": 35,
+        "sigma_mal_hits": 1,
+        "sigma_benign_fp": 3
+      },
+      "potprtya": {
+        "total_rows": 30,
+        "malware_lineage": 14,
+        "benign_background": 16,
+        "sigma_mal_hits": 7,
+        "sigma_benign_fp": 1
+      },
+      "pterodo": {
+        "total_rows": 131,
+        "malware_lineage": 3,
+        "benign_background": 128,
+        "sigma_mal_hits": 0,
+        "sigma_benign_fp": 5
+      },
+      "qakbot": {
+        "total_rows": 93,
+        "malware_lineage": 22,
+        "benign_background": 71,
+        "sigma_mal_hits": 0,
+        "sigma_benign_fp": 5
+      },
+      "shared_apt_goad_12": {
+        "total_rows": 158164,
+        "malware_lineage": 179,
+        "benign_background": 157985,
+        "sigma_mal_hits": 0,
+        "sigma_benign_fp": 115
+      },
+      "valleyrat": {
+        "total_rows": 36,
+        "malware_lineage": 5,
+        "benign_background": 31,
+        "sigma_mal_hits": 1,
+        "sigma_benign_fp": 2
+      }
+    }
+  }
+}
