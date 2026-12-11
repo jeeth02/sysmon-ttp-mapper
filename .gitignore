@@ -14,3 +14,8 @@ __pycache__/
 venv/
 .vscode/
 .ipynb_checkpoints/
+
+# Secrets & API keys (never commit)
+.env
+.env.*
+!.env.example
