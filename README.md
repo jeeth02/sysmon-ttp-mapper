@@ -1,79 +1,119 @@
 # Hybrid Host-Based MITRE ATT&CK Technique (TTP) Labeling Pipeline
 
-A host-based endpoint telemetry research pipeline that combines high-precision Windows Sysmon Sigma rules with a multi-label machine learning model to map malware behaviors onto MITRE ATT&CK techniques, including generalization to unseen malware families.
+A host-based endpoint telemetry research pipeline that combines an interpretable behavioral ML Bouncer, high-precision Windows Sysmon Sigma rules, and an evidence-grounded Gemini LLM to map malware activity onto MITRE ATT&CK techniques across unseen malware families.
+
+## Overview & 3-Tier Hybrid Architecture
+
+Mapping raw endpoint telemetry to MITRE ATT&CK techniques faces two classic bottlenecks: rule-based engines (Sigma) achieve high precision on known patterns yet miss novel or obfuscated malware, while sending raw logs directly to an LLM is cost-prohibitive and prone to hallucination. This pipeline solves both through a **3-tier hybrid detection funnel** evaluated on a strict family-disjoint split:
+
+```text
+Held-Out Sysmon Logs (160,315 rows, 12 unseen families)
+   │
+   ▼
+Tier 1 — ML Bouncer (Random Forest, 2,596 behavioral + TF-IDF features)
+   │  Filters 99.06% of background noise → 1,504 flagged rows (1,100 TP / 404 FP)
+   ├──► Path A (Sigma Hit: 116 rows) ──► Keep Sigma ATT&CK TTPs directly (0 LLM calls)
+   └──► Path B (Sigma Miss: 1,388 rows)
+           │
+           ▼
+Tier 2 — Process-Tree Clusterer (68 coherent clusters, ≤ 25 deduped events/cluster)
+           │
+           ▼
+Tier 3 — Evidence-Guided Gemini LLM + Programmatic Citation Verifier
+           ├──► Filters 395 / 404 RF false positives as benign_fp (97.77%)
+           └──► Recovers grounded ATT&CK TTPs for 5 / 5 Sigma-missed families (97.37% verified)
+```
+
+## Pipeline Stages (Stages 1–5 Complete, Stage 6 Planned)
+
+| Stage | Script | Inputs → Outputs | Role | Status |
+| --- | --- | --- | --- | --- |
+| **Stage 1** | [`src/stage1_normalize.py`](src/stage1_normalize.py) | `data/raw/*.zip` → `stage1_sysmon_clean.parquet`, [`stage1_audit_report.json`](reports/stage1_audit_report.json) | Unify 77-col & 89-col Sysmon CSVs (promoting 16 `extra_fields` keys), drop `1,032` blank `event_id` rows, normalize timestamps/GUIDs, and deduplicate `2.92M` raw rows into `213,726` canonical events across `39` captures / `38` families. | Complete |
+| **Stage 2** | [`src/stage2_process_lineage.py`](src/stage2_process_lineage.py) | `stage1_sysmon_clean.parquet` → `stage2_lineage.parquet`, [`stage2_lineage_report.json`](reports/stage2_lineage_report.json), [`stage2_root_seeds.csv`](reports/stage2_root_seeds.csv) | Reconstruct `(capture_name, hostname)` process trees (`134` root seeds) and assign 4-class `lineage_label`: `46,739` `malware_lineage`, `165,308` `benign_background`, `1,679` `unresolved`, `0` `injected_target`. | Complete |
+| **Stage 3** | [`src/stage3_sigma_baseline.py`](src/stage3_sigma_baseline.py) | `stage2_lineage.parquet` + `data/sigma_rules/` → `stage3_sigma_labeled.parquet`, [`stage3_sigma_report.json`](reports/stage3_sigma_report.json) | Evaluate `1,876` official SigmaHQ Windows Sysmon YAML rules (`1,685` with ATT&CK tags); matches `807` total rows (`0.38%`) across `55` TTPs (`0.80%` `malware_lineage` recall, `0.21%` `benign_background` FPR; `17 / 38` families missed). | Complete |
+| **Stage 4** | [`src/stage4_ml_bouncer.py`](src/stage4_ml_bouncer.py) | `stage3_sigma_labeled.parquet` → `best_bouncer_pipeline.joblib`, [`stage4_ml_report.json`](reports/stage4_ml_report.json), [`stage4_split_manifest.json`](reports/stage4_split_manifest.json) | Family-disjoint `StratifiedGroupKFold` Fold 0 split (`26` Train / `12` Test families; Train capped at `2,000` malware rows/family); benchmarks Logistic Regression, Random Forest, and LightGBM (`RandomForest` wins at `0.8397` F1, `0.9860` PR-AUC). | Complete |
+| **Stage 5** | [`src/stage5_evidence_llm.py`](src/stage5_evidence_llm.py) | `stage4_test_predictions.parquet` + `stage3_sigma_labeled.parquet` → `stage5_llm_cache.jsonl`, [`stage5_ttp_predictions.csv`](reports/stage5_ttp_predictions.csv), [`stage5_hybrid_report.json`](reports/stage5_hybrid_report.json) | 2-path routing (`116` Sigma + `1,388` Path B clustered into `68` process trees), Gemini OpenAI-compatible TTP labeling with verbatim `evidence_quote` verification and resumable JSONL cache. | Complete |
+| **Stage 6** | *Upcoming* | Stage 3–5 reports → final benchmark tables & figures | Cross-stage comparison charts, per-technique/family coverage visualizations, and final error analysis. | Planned |
+
+## Key Results (Held-Out Test Set — 160,315 Sysmon Logs)
+
+Evaluated on **12 unseen malware families** (`1,116` `malware_lineage` + `159,199` `benign_background` rows; `0` family overlap with Train).
+
+### Tier 1 Bouncer vs. Sigma Baseline ([`reports/stage4_ml_report.json`](reports/stage4_ml_report.json))
+
+| Model | Precision | Recall | F1 | ROC-AUC | PR-AUC | Benign FPR | Families Detected | Sigma-Missed Caught |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Sigma Baseline** | 0.3960 | 0.1057 | 0.1669 | 0.5523 | 0.0632 | 0.001131 | 7 / 12 | 0 / 5 |
+| **Logistic Regression** | 0.6964 | 0.9866 | 0.8165 | **0.9972** | 0.9792 | 0.003015 | 12 / 12 | 5 / 5 |
+| **Random Forest (Bouncer)** | **0.7314** | 0.9857 | **0.8397** | 0.9908 | **0.9860** | **0.002538** | **12 / 12** | **5 / 5** |
+| **LightGBM** | 0.3381 | **0.9875** | 0.5038 | 0.9967 | 0.9591 | 0.013549 | 12 / 12 | 5 / 5 |
+
+### Stage 5 Hybrid Funnel & Grounded LLM Results ([`reports/stage5_hybrid_report.json`](reports/stage5_hybrid_report.json))
+
+| Metric | Result | Details |
+| --- | --- | --- |
+| **Funnel Compression** | `160,315` → `1,504` → `68` clusters | `1,504` RF-flagged rows (`1,100` TP / `404` FP) routed to `116` Path A (Sigma) + `1,388` Path B (`68` process-tree clusters, `68` total LLM calls) |
+| **LLM False-Positive Filtering** | **395 / 404 (97.77%)** | Reclassified `395` RF benign FPs as `benign_fp`, cutting total false alarms across `160,315` logs down to **`9`** |
+| **LLM TP Preservation** | **902 / 984 (91.67%)** | Preserved `902` Path B malware rows, yielding **`1,018`** total caught malicious rows (`116` Sigma + `902` LLM) |
+| **Programmatic Grounding Verification** | **37 / 38 (97.37%)** | Malicious LLM clusters passing automated `evidence_row_ids`, verbatim `evidence_quote`, and `^T\d{4}(\.\d{3})?$` validation |
+| **Sigma-Missed Families Recovered** | **5 / 5 (100%)** | Recovered ATT&CK TTPs for all 5 unseen families missed by Sigma (`gm2`, `grunt`, `pterodo`, `qakbot`, `shared_apt_goad_12`) |
+
+Stage 5 ran via the Gemini OpenAI-compatible API (`gemini-3.5-flash-lite` in the full cached run; `.env.example` defaults to `gemini-3.8-flash`) with incremental JSONL caching in `data/processed/stage5_llm_cache.jsonl`.
 
 ## Repository Structure
 
 ```text
 .
-├── data/                         # Gitignored local datasets
-│   ├── raw/                      # Raw Sysmon archive (test-20260804T033433Z-1-001.zip)
-│   └── processed/                # Unified Parquet outputs (stage1_sysmon_clean.parquet, stage2_lineage.parquet)
-├── reports/                      # Tracked audit JSONs, manifests, and evaluation tables
+├── data/                             # Gitignored local datasets, rules, models & LLM cache
+│   ├── raw/                          # Raw Sysmon archive (test-20260804T033433Z-1-001.zip)
+│   ├── processed/                    # Stage 1–3 Parquets & Stage 5 stage5_llm_cache.jsonl
+│   ├── models/                       # Stage 4 best_bouncer_pipeline.joblib & test predictions
+│   └── sigma_rules/                  # Cloned SigmaHQ/sigma rules/windows/
+├── reports/                          # Tracked audit JSONs, manifests, and prediction CSVs
 │   ├── stage1_audit_report.json
 │   ├── stage1_file_manifest.csv
 │   ├── stage2_lineage_report.json
-│   └── stage2_root_seeds.csv
-├── sample_resources/             # Reference scripts and literature
-├── src/                          # Pipeline source code
-│   ├── stage1_normalize.py       # Stage 1: schema unification, cleaning & deduplication
-│   └── stage2_process_lineage.py # Stage 2: process tree reconstruction & 4-class attribution
-├── .gitignore
+│   ├── stage2_root_seeds.csv
+│   ├── stage3_sigma_report.json
+│   ├── stage3_ttp_distribution.csv
+│   ├── stage4_split_manifest.json
+│   ├── stage4_ml_report.json
+│   ├── stage4_test_family_comparison.csv
+│   ├── stage5_hybrid_report.json
+│   └── stage5_ttp_predictions.csv
+├── sample_resources/                 # Reference scripts and literature
+├── src/                              # Pipeline source code
+│   ├── stage1_normalize.py
+│   ├── stage2_process_lineage.py
+│   ├── stage3_sigma_baseline.py
+│   ├── stage4_ml_bouncer.py
+│   └── stage5_evidence_llm.py
+├── .env.example                      # Gemini API config template (real .env is gitignored)
+├── .gitignore                        # Ignores data/, *.zip, *.parquet, *.joblib, .env
 ├── README.md
 └── requirements.txt
 ```
 
-## 6-Stage Research Pipeline
-
-| Stage | Name | Description | Status |
-| --- | --- | --- | --- |
-| **Stage 1** | Schema Unification & Cleaning | Align 77-column and 89-column Sysmon CSVs (promoting 16 structured keys from `extra_fields`), drop blank `event_id` rows, normalize timestamps/GUIDs, and deduplicate exact intra-/cross-file repeats into Parquet. | Complete |
-| **Stage 2** | Process-Lineage Labeling | Reconstruct directed `(capture_name, hostname)` process trees (`parent_process_guid` → `process_guid`, plus `source_process_guid` / `target_process_guid` for Event IDs 8 & 10) and assign 4-class `lineage_label`, `root_malware_guid`, `lineage_depth`, and `lineage_reason`. | Complete |
-| **Stage 3** | Host-Based Sigma Baseline | Run Sysmon Sigma rules across `malware_lineage` rows to produce initial ATT&CK technique tags and measure baseline rule coverage. | Planned |
-| **Stage 4** | Train/Test Split, Silver & Gold Sets | Family-disjoint split; construct automated Silver training labels and a manually verified Gold benchmark set on unseen families. | Planned |
-| **Stage 5** | ML Model & Hybrid Pipeline | Train multi-label classifier (`LightGBM` / `XGBoost`) on Silver Set features and wire behind Sigma rules in a Hybrid labeller. | Planned |
-| **Stage 6** | Unseen-Family Evaluation | Benchmark Sigma-Only, ML-Only, and Hybrid (Sigma + ML) on the held-out Gold Test Set (Precision, Recall, Macro-F1, Micro-F1). | Planned |
-
-## Stage 1 Dataset Summary
-
-- **Raw input:** `52` normalized Sysmon CSV files (`2,921,203` raw rows) in `data/raw/test-20260804T033433Z-1-001.zip` (`41` files with `77` columns; `11` files with `89` columns).
-- **Cleaned output:** `213,726` canonical rows × `96` columns (`3.14 MB` Zstd Parquet in `data/processed/stage1_sysmon_clean.parquet`).
-- **Capture & family coverage:** `39` non-empty captures spanning `38` distinct `family_name` labels (`21` Sysmon Event IDs represented, led by Event 12: `87,590`, Event 3: `53,566`, Event 13: `26,220`, Event 7: `22,120`, Event 10: `10,077`, Event 11: `6,236`, Event 1: `2,818`, Event 22: `2,543`).
-- **Schema unification & normalization:**
-  - Unified `77`-column and `89`-column schemas onto a single canonical `96`-column Parquet schema (`90` normalized Sysmon fields + `6` provenance/dedup metadata columns).
-  - Promoted `16` structured JSON keys from `extra_fields` into canonical columns when empty—including the `12` schema-difference fields (`creation_utc_time`, `registry_event_type`, `query_status`, `fqdn`, `velociraptor_flow_id`, `logon_guid`, `terminal_session_id`, `source_hostname`, `source_is_ipv6`, `dest_is_ipv6`, `source_port_name`, `dest_port_name`), `SubjectLogonId` → `logon_id`, `PreviousCreationUtcTime`, and `SourceProcessGuid` / `TargetProcessGuid` (recovering GUIDs for all `62` Event ID 8 rows).
-  - Normalized timestamps into `timestamp_utc` (`0` nulls), cast numeric/boolean fields, and standardized GUIDs to lowercase without braces.
-- **Cleaning & deduplication:**
-  - Dropped `1,032` corrupted rows with blank `event_id` (including `100%` of `heodo_norm.csv` [`176` rows] and `formbook_norm.csv` [`18` rows], plus `398` non-Sysmon rows each in `MagicRatLogs_norm.csv` and `Lazarus_norm.csv`).
-  - Removed `953,408` exact intra-file duplicates (e.g., `kalambur_norm.csv` was duplicated 2×: `87,124` → `43,562`; `plugx_norm (1).csv`: `75,715` intra-file duplicates).
-  - Removed `1,753,037` exact cross-file duplicates: collapsed `12` byte-equivalent `234,955`-row captures (`plugx`, `zebroxy`, `qusarrat`, `stonefly`, `phantomnet`, `gamaraedon`, `agent_tesla`, `flagpro`, `blindeagle`, `darktrack`, `wellmess`, `rokrat`) into `shared_apt_goad_12` (`159,237` unique rows), and deduplicated cumulative VM overlap (`QakBot` ⊂ `brambul` ⊂ `systembc`).
-
-See [`reports/stage1_audit_report.json`](reports/stage1_audit_report.json) and [`reports/stage1_file_manifest.csv`](reports/stage1_file_manifest.csv) for per-file metrics.
-
-## Stage 2 Process-Lineage Summary
-
-- **Output dataset:** `data/processed/stage2_lineage.parquet` (`213,726` rows × `100` columns, `2.73 MB` Zstd Parquet) preserving all `96` Stage 1 columns plus `lineage_label`, `root_malware_guid`, `lineage_depth`, and `lineage_reason`.
-- **Root seeding & graph reconstruction:**
-  - Built directed `parent_process_guid` → `process_guid` trees from Event ID `1` per `(capture_name, hostname)` and attached all owning Sysmon events by `process_guid`.
-  - Detected **`134` minimal top-level root malware seeds** across `37` of `38` families using family tokens, non-OS drop paths, Windows-root/masqueraded payloads, and suspicious LOLBin execution patterns while excluding known OS/lab tooling (`sysmon64.exe`, `svchost.exe`, `DismHost.exe`, `OneDrive*`, `ProcessMonitorPortable.exe`, `7z2600-x64.exe`, `Wireshark.exe`, etc.).
-  - Applied strict seeding on `shared_apt_goad_12` (`179` `malware_lineage` rows from `30829f...exe`, `157,985` `benign_background`, `1,073` `unresolved`).
-- **4-class attribution breakdown (`213,726` rows):**
-
-| `lineage_label` | Row Count | Percentage | Notes |
-| --- | ---: | ---: | --- |
-| `malware_lineage` | 46,739 | 21.87% | Root malware seeds, spawned child trees, and owned Sysmon events |
-| `injected_target` | 0 | 0.00% | No Event ID `8` or `10` rows were initiated by a `malware_lineage` `source_process_guid` |
-| `benign_background` | 165,308 | 77.35% | Unlinked processes in standard `C:\Windows\`, `C:\Program Files\`, or `System` paths |
-| `unresolved` | 1,679 | 0.79% | Orphaned/missing-GUID events or non-system lab utilities (`Procmon64`, `7z2600-x64`, `DismHost`, `OneDrive`) |
-
-- **Zero-malware capture:** Only `brambul` (`1,202` rows: `1,190` `benign_background`, `12` `unresolved`) had `0` `malware_lineage` rows, as its capture only contains lab DC configuration commands after deduplicating `QakBot`.
-
-See [`reports/stage2_lineage_report.json`](reports/stage2_lineage_report.json) and [`reports/stage2_root_seeds.csv`](reports/stage2_root_seeds.csv) for full per-family breakdowns and root seeds.
-
-## Quickstart
+## Quickstart & Usage
 
 ```bash
+# 1. Install dependencies and configure Gemini credentials
 pip install -r requirements.txt
+cp .env.example .env   # Windows PowerShell: Copy-Item .env.example .env
+# Edit .env and set LLM_API_KEY=<your_gemini_api_key>
+
+# 2. Run Stages 1–4
 python src/stage1_normalize.py
 python src/stage2_process_lineage.py
+python src/stage3_sigma_baseline.py
+python src/stage4_ml_bouncer.py
+
+# 3. Run Stage 5 (Evidence-Guided Gemini LLM TTP Mapper)
+python src/stage5_evidence_llm.py --dry-run
+python src/stage5_evidence_llm.py --limit 5 --sleep 6.0
+python src/stage5_evidence_llm.py --model gemini-3.5-flash-lite --sleep 6.0
 ```
+
+## Roadmap
+
+- **Stage 6 (Upcoming):** Generate cross-stage evaluation benchmark tables, recall/precision/FPR comparison visuals (Sigma-Only vs. ML Bouncer vs. Hybrid Pipeline), and per-family/per-technique error-analysis charts from the Stage 3–5 reports.
