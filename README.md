@@ -117,3 +117,4 @@ python src/stage5_evidence_llm.py --model gemini-3.5-flash-lite --sleep 6.0
 ## Roadmap
 
 - **Stage 6 (Upcoming):** Generate cross-stage evaluation benchmark tables, recall/precision/FPR comparison visuals (Sigma-Only vs. ML Bouncer vs. Hybrid Pipeline), and per-family/per-technique error-analysis charts from the Stage 3–5 reports.
+ 
